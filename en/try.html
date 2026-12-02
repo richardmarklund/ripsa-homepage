@@ -40,13 +40,13 @@
   if (TEST_APIS.indexOf(q) !== -1) API = q;
   var sv = document.documentElement.lang !== "en";
   var T = sv ? {
-    ok: "Tack! Vi lägger in dig inom kort. Då får du ett mejl från Ripsa med en inloggningslänk, och dina 30 dagar börjar. Hittar du inget mejl inom ett par dagar, titta i skräpposten.",
+    ok: "Tack! Vi lägger in dig inom kort. Då får du ett mejl från Ripsa med en inloggningslänk, och provperioden börjar. Hittar du inget mejl inom ett par dagar, titta i skräpposten.",
     busy: "För många försök. Prova igen om en stund.",
     email: "Kontrollera mejladressen.",
     terms: "Du behöver godkänna villkoren.",
     fail: "Något gick fel. Mejla oss på hello@ripsa.io."
   } : {
-    ok: "Thank you! We will add you shortly. You will then get an email from Ripsa with a sign-in link, and your 30 days begin. If no email arrives within a couple of days, check your spam folder.",
+    ok: "Thank you! We will add you shortly. You will then get an email from Ripsa with a sign-in link, and your trial begins. If no email arrives within a couple of days, check your spam folder.",
     busy: "Too many attempts. Please try again later.",
     email: "Please check the email address.",
     terms: "You need to accept the terms.",
@@ -73,7 +73,12 @@
     });
     btn.disabled = true;
     say("", false);
-    fetch(API + "/api/tester-interest", { method: "POST", body: new URLSearchParams(new FormData(form)) })
+    var body = new URLSearchParams(new FormData(form));
+    // ?ref=<kod> i länken säger teamet vilket lärosäte personen ska in i.
+    // Syns inte på sidan.
+    var ref = new URLSearchParams(location.search).get("ref");
+    if (ref) body.set("ref", ref);
+    fetch(API + "/api/tester-interest", { method: "POST", body: body })
       .then(function (r) {
         if (r.status === 204) {
           form.remove();
