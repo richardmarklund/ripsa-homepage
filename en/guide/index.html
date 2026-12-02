@@ -69,6 +69,7 @@
     <nav class="toc" id="guides" aria-labelledby="guides-heading">
       <h2 id="guides-heading">Guides</h2>
       <ol>
+        <li><a href="#log-in">Log in</a></li>
         <li><a href="#record">Record a lecture</a></li>
         <li><a href="#online">Record an online lecture <span class="toc-enhet">Computer only</span></a></li>
         <li><a href="#material-during">Material during the lecture</a></li>
@@ -79,6 +80,53 @@
     </nav>
 
     <div class="guider">
+    <section class="guide" aria-labelledby="log-in">
+      <h2 id="log-in">Log in</h2>
+      <p class="ingress">Log in with your email address. You'll get an email with a link and a code, and you don't need a password.</p>
+
+      <div class="tabs" role="tablist" aria-label="Log in" hidden>
+        <button type="button" role="tab" id="log-in-tab-phone" aria-controls="log-in-phone" aria-selected="true">Phone</button>
+        <button type="button" role="tab" id="log-in-tab-computer" aria-controls="log-in-computer" aria-selected="false" tabindex="-1">Computer</button>
+      </div>
+
+      <div class="panel" role="tabpanel" id="log-in-phone" aria-labelledby="log-in-tab-phone" tabindex="0">
+        <video controls preload="none" playsinline poster="../../guide/filmer/log-in-phone.jpg" aria-describedby="log-in-phone-steps">
+          <source src="../../guide/filmer/log-in-phone.mp4" type="video/mp4">
+          <a href="../../guide/filmer/log-in-phone.mp4">Download the video (MP4)</a>
+        </video>
+        <details>
+          <summary>Step by step</summary>
+          <ol id="log-in-phone-steps">
+            <li>Open Ripsa and enter your email address.</li>
+            <li>Tap Send login link.</li>
+            <li>Open the email from Ripsa. Can't find it? Check your spam folder.</li>
+            <li>Tap the link in the email, and you're logged in.</li>
+            <li>You can also enter the code from the email in Ripsa and tap Sign in.</li>
+            <li>The link and the code work for one hour. You don't need a password.</li>
+          </ol>
+        </details>
+      </div>
+
+      <div class="panel" role="tabpanel" id="log-in-computer" aria-labelledby="log-in-tab-computer" tabindex="0">
+        <video controls preload="none" playsinline poster="../../guide/filmer/log-in-computer.jpg" aria-describedby="log-in-computer-steps">
+          <source src="../../guide/filmer/log-in-computer.mp4" type="video/mp4">
+          <a href="../../guide/filmer/log-in-computer.mp4">Download the video (MP4)</a>
+        </video>
+        <details>
+          <summary>Step by step</summary>
+          <ol id="log-in-computer-steps">
+            <li>Open Ripsa and enter your email address.</li>
+            <li>Click Send login link.</li>
+            <li>Open the email from Ripsa. Can't find it? Check your spam folder.</li>
+            <li>Click the link in the email, and you're logged in.</li>
+            <li>You can also enter the code from the email in Ripsa and click Log in.</li>
+            <li>The link and the code work for one hour. You don't need a password.</li>
+          </ol>
+        </details>
+      </div>
+      <p class="till-listan"><a href="#guides">All guides</a></p>
+    </section>
+
     <section class="guide" aria-labelledby="record">
       <h2 id="record">Record a lecture</h2>
       <p class="ingress">Create a course, start recording, mark what matters and write notes while the lecturer speaks.</p>
