@@ -14,6 +14,7 @@ Sidorna finns på svenska i roten och på engelska under `en/`:
 | `ladda-ner.html` | `en/download.html` |
 | `integritet.html` | `en/privacy.html` |
 | `tillganglighet.html` | `en/accessibility.html` |
+| `leverantorsbyte.html` | `en/switching.html` |
 
 Ändras en text på ett språk ska motsvarigheten ändras i samma svep, så att
 versionerna aldrig glider isär. Det gäller även `<title>`, `og:`-taggar och

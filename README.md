@@ -8,11 +8,12 @@ Statisk marknadsföringssida för Ripsa (transkribering av föreläsningar).
 - `ladda-ner.html` — Ladda ner
 - `integritet.html` — Integritetspolicy
 - `tillganglighet.html` — Tillgänglighetsredogörelse (EN 301 549 / WCAG 2.1 AA)
+- `leverantorsbyte.html` — Leverantörsbyte enligt dataförordningen (art. 26 och 28)
 
 ## Engelsk version
 Engelska versioner av alla sidor ligger under `en/`:
 `en/index.html`, `en/for-universities.html`, `en/download.html`, `en/privacy.html`,
-`en/accessibility.html`.
+`en/accessibility.html`, `en/switching.html`.
 
 Varje sida har en flaggväxlare (SV/EN) uppe till höger i navbaren. Ett litet
 skript i `<head>` på varje sida sköter språkval:

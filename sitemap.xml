@@ -61,4 +61,14 @@
     <xhtml:link rel="alternate" hreflang="sv" href="https://ripsa.io/guide/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://ripsa.io/en/guide/"/>
   </url>
+  <url>
+    <loc>https://ripsa.io/leverantorsbyte.html</loc>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://ripsa.io/leverantorsbyte.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ripsa.io/en/switching.html"/>
+  </url>
+  <url>
+    <loc>https://ripsa.io/en/switching.html</loc>
+    <xhtml:link rel="alternate" hreflang="sv" href="https://ripsa.io/leverantorsbyte.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://ripsa.io/en/switching.html"/>
+  </url>
 </urlset>
