@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Byta leverantör och få ut data – Ripsa</title>
+<meta name="description" content="Hur ett lärosäte byter från Ripsa till en annan leverantör: vilka data som kan föras över, i vilka format, avgifter och var uppgifterna finns.">
+<link rel="canonical" href="https://ripsa.io/leverantorsbyte.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Ripsa">
+<meta property="og:title" content="Byta leverantör och få ut data – Ripsa">
+<meta property="og:description" content="Hur ett lärosäte byter från Ripsa till en annan leverantör: vilka data som kan föras över, i vilka format, avgifter och var uppgifterna finns.">
+<meta property="og:url" content="https://ripsa.io/leverantorsbyte.html">
+<meta property="og:image" content="https://ripsa.io/assets/apple-touch-icon.png">
+<meta property="og:locale" content="sv_SE">
+<meta name="twitter:card" content="summary">
+<link rel="alternate" hreflang="sv" href="https://ripsa.io/leverantorsbyte.html">
+<link rel="alternate" hreflang="x-default" href="https://ripsa.io/leverantorsbyte.html">
+<script src="./vendor/react.production.min.js"></script>
+<script src="./vendor/react-dom.production.min.js"></script>
+<script src="./support.js"></script>
+<link rel="icon" href="assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+<meta name="theme-color" content="#3F8A66">
+</head>
+<body>
+<x-dc>
+<helmet>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  /* General Sans, Fontshare Free Font License. Självhostad så att inga
+     besökaruppgifter går till Fontshare när sidan laddas. */
+  @font-face{font-family:"General Sans";src:url("assets/fonts/general-sans-variable.woff2") format("woff2");font-weight:200 700;font-style:normal;font-display:swap}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:#FBF7F2;color:#1F1B16;font-family:"General Sans",-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+  a{color:inherit;text-decoration:none}
+  a:focus-visible,button:focus-visible{outline:2px solid #3F8A66;outline-offset:2px;border-radius:4px}
+  /* Flaggan är 24x17 av designskäl. Klickytan görs 44x44 med ett osynligt
+     överlägg, så att den möter riktlinjerna för träffyta utan att synas. */
+  .lang-flags a{position:relative}
+  .lang-flags a svg{border-radius:3px}
+  .lang-flags a::after{content:"";position:absolute;top:50%;left:50%;width:44px;height:44px;transform:translate(-50%,-50%)}
+  h1{overflow-wrap:break-word;hyphens:auto}
+  .policy h2{margin:44px 0 12px;font-size:24px;font-weight:700;letter-spacing:-0.4px}
+  .policy h3{margin:26px 0 8px;font-size:18px;font-weight:700;letter-spacing:-0.2px}
+  .policy p{margin:0 0 16px;font-size:16px;line-height:1.65;color:#3B362E;max-width:62ch}
+  .policy ul{margin:0 0 16px;padding-left:20px;font-size:16px;line-height:1.65;color:#3B362E;max-width:62ch}
+  .policy li{margin-bottom:6px}
+  .policy strong{color:#1F1B16}
+  .policy a{color:#347056;font-weight:600;text-decoration:underline;text-underline-offset:2px}
+  .policy table{width:100%;border-collapse:collapse;margin:0 0 14px;font-size:14px}
+  .policy th,.policy td{text-align:left;padding:9px 12px;border-bottom:1px solid #EAE3D6;line-height:1.5}
+  .policy th{font-weight:700;color:#1F1B16}
+  .policy td{color:#3B362E}
+  .policy code{font-size:14px;background:#F3EDE3;padding:1px 5px;border-radius:4px}
+  .tbl-wrap{overflow-x:auto;margin:0 0 14px}
+  @media (max-width:640px){
+    .nav-inner{padding-left:16px !important;padding-right:16px !important;gap:6px !important}
+    .nav-links{gap:12px !important}
+    .nav-cta{padding-left:12px !important;padding-right:12px !important}
+    .lang-cur{display:none !important}
+    .nav-home{display:none !important}
+    main>section{padding-top:32px !important;padding-bottom:16px !important;padding-left:20px !important;padding-right:20px !important}
+    main>section:first-of-type{padding-top:24px !important}
+  }
+  @media (max-width:400px){
+    .nav-links{gap:8px !important}
+    .nav-cta{padding-left:10px !important;padding-right:10px !important}
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important;transition:none !important}
+  }
+</style>
+</helmet>
+
+<div class="page" style="min-height:100vh">
+
+  <!-- NAV -->
+  <header style="position:sticky;top:0;z-index:20;background:rgba(251,247,242,0.86);backdrop-filter:saturate(1.1) blur(8px);border-bottom:1px solid #EAE3D6">
+    <nav class="nav-inner" style="max-width:1120px;margin:0 auto;height:64px;padding:0 28px;display:flex;align-items:center;gap:14px">
+      <a href="./" style="display:flex;align-items:center;gap:10px">
+        <span style="width:32px;height:32px;border-radius:11px;background:#3F8A66;display:flex;align-items:center;justify-content:center">
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 64 64"><g fill="#fff" transform="translate(32 32) scale(1.72) translate(-32 -32)"><circle cx="19.5" cy="24.3" r="3.4"></circle><rect x="26" y="22" width="21" height="4.6" rx="2.3"></rect><rect x="17" y="30" width="19" height="4.6" rx="2.3"></rect><rect x="17" y="38" width="26" height="4.6" rx="2.3"></rect></g></svg>
+        </span>
+        <span style="font-size:16px;font-weight:700;letter-spacing:-0.4px">Ripsa</span>
+      </a>
+      <div style="flex:1"></div>
+      <div class="nav-links" style="display:flex;align-items:center;gap:26px">
+        <a class="nav-home" href="./" style="font-size:13.5px;font-weight:500;color:#5B554D">Hem</a>
+        <a href="for-larosaten.html" style="font-size:13.5px;font-weight:500;color:#5B554D">För lärosäten</a>
+        <a class="nav-cta" href="ladda-ner.html" style="display:inline-flex;align-items:center;white-space:nowrap;height:38px;padding:0 16px;border-radius:10px;background:#347056;color:#fff;font-size:13.5px;font-weight:600;transition:background .1s" style-hover="background:#2C5F46">Ladda ner</a>
+        <div class="lang-flags" style="display:flex;align-items:center;gap:8px;margin-left:2px">
+          <span class="lang-cur" role="img" aria-label="Svenska (valt språk)" title="Svenska" style="display:inline-flex;width:24px;height:17px;border-radius:4px;overflow:hidden;border:1px solid #EAE3D6;box-shadow:0 0 0 2px rgba(63,138,102,.35)">
+            <svg aria-hidden="true" width="24" height="17" viewBox="0 0 16 10" preserveAspectRatio="none"><rect width="16" height="10" fill="#006AA7"></rect><rect x="5" width="2" height="10" fill="#FECC02"></rect><rect y="4" width="16" height="2" fill="#FECC02"></rect></svg>
+          </span>
+          <a href="en/index.html" lang="en" title="English" aria-label="Switch to English" style="display:inline-flex;width:24px;height:17px;border-radius:4px;border:1px solid #EAE3D6;opacity:.55;transition:opacity .1s" style-hover="opacity:1">
+            <svg aria-hidden="true" width="24" height="17" viewBox="0 0 60 30" preserveAspectRatio="none"><rect width="60" height="30" fill="#012169"></rect><path d="M0 0 60 30M60 0 0 30" stroke="#fff" stroke-width="6"></path><path d="M0 0 60 30M60 0 0 30" stroke="#C8102E" stroke-width="2.4"></path><path d="M30 0v30M0 15h60" stroke="#fff" stroke-width="10"></path><path d="M30 0v30M0 15h60" stroke="#C8102E" stroke-width="6"></path></svg>
+          </a>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+
+  <!-- HERO -->
+  <section id="top" style="max-width:760px;margin:0 auto;padding:72px 28px 8px">
+    <h1 style="margin:0;font-size:clamp(30px,4vw,42px);line-height:1.08;font-weight:700;letter-spacing:-1.2px">Byta leverantör och få ut data</h1>
+    <p style="margin:16px 0 0;font-size:16px;line-height:1.55;color:#5B554D">Ett lärosäte som använder Ripsa ska kunna byta till en annan tjänst, flytta materialet till egna system eller avsluta och få allt raderat. Den här sidan beskriver hur det går till, vilka data som kan föras över och i vilka format, och var uppgifterna finns. Den innehåller den information som en leverantör av databehandlingstjänster ska lämna enligt artiklarna 26 och 28 i dataförordningen (EU) 2023/2854, och kundavtalet hänvisar hit.</p>
+    <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:18px">
+      <span style="display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border:1px solid #EAE3D6;background:#fff;border-radius:999px">
+        <span style="font-size:12px;color:#726A5E">Senast uppdaterad 16 december 2026</span>
+      </span>
+    </div>
+  </section>
+
+  <!-- SUMMARY CARD -->
+  <section style="max-width:760px;margin:0 auto;padding:28px 28px 0">
+    <div style="background:#fff;border:1px solid #EAE3D6;border-radius:14px;padding:22px">
+      <div style="font-size:11px;font-weight:700;letter-spacing:.4px;text-transform:uppercase;color:#726A5E;margin-bottom:12px">Det viktigaste i korthet</div>
+      <ul style="margin:0;padding-left:20px;font-size:14px;line-height:1.7;color:#3B362E;max-width:none">
+        <li>Bytet <strong>börjar inom två månader</strong> från er begäran och är klart <strong>inom 30 dagar</strong> därefter.</li>
+        <li>Studenterna exporterar sitt eget material i <strong>öppna format</strong>: Markdown eller PDF, och bilagor och ljud som originalfiler.</li>
+        <li>Ripsa tar <strong>ingen avgift</strong> för byte eller överföring.</li>
+        <li>All behandling sker <strong>inom EU/EES</strong>, hos ett svenskt bolag och underbiträden etablerade i EU.</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- INNEHÅLL -->
+  <section class="policy" style="max-width:760px;margin:0 auto;padding:16px 28px 20px">
+
+    <h2>Vem gör vad</h2>
+    <p>Kunden är lärosätet, som också är personuppgiftsansvarigt för studenternas material. Studenterna har var sitt konto, och bara studenten själv kommer åt sitt innehåll. Lärosätets kontaktperson administrerar konton och licenser i adminportalen men ser aldrig inspelningar, transkript, sammanfattningar eller anteckningar. Därför sker exporten av innehållet i första hand genom att varje student exporterar sitt eget material.</p>
+
+    <h2>Så begär ni ett byte</h2>
+    <p>Lärosätets kontaktperson mejlar <a href="mailto:hello@ripsa.io">hello@ripsa.io</a> och anger vad ni vill:</p>
+    <ul>
+      <li><strong>Byte till en annan leverantör:</strong> ange gärna vilken, så kan vi lämna den information som behövs.</li>
+      <li><strong>Överföring till er egen IT-miljö:</strong> materialet förs över till system som lärosätet driver.</li>
+      <li><strong>Avslut med radering:</strong> ni behöver inget material och vill att allt raderas.</li>
+    </ul>
+    <p>Vi bekräftar begäran skriftligen. Så går det till sedan:</p>
+    <ul>
+      <li><strong>Start:</strong> bytet påbörjas senast två månader efter er begäran, eller tidigare om ni vill.</li>
+      <li><strong>Övergång:</strong> högst 30 kalenderdagar. Under den tiden fungerar tjänsten som vanligt, och vi slår på exporten för de studenter och innehållstyper ni väljer. Går det inte tekniskt att bli klara inom 30 dagar säger vi det inom 14 arbetsdagar från er begäran, med skäl och en ny tid på högst sju månader. Ni kan själva förlänga övergången en gång.</li>
+      <li><strong>Hämtning:</strong> efter övergången har ni minst 30 kalenderdagar att hämta det som återstår.</li>
+      <li><strong>Radering:</strong> därefter raderas allt enligt personuppgiftsbiträdesavtalet, och vi bekräftar raderingen skriftligen. Säkerhetskopior raderas när de faller ur sin lagringscykel efter 14 dagar.</li>
+    </ul>
+    <p>Avtalet upphör när bytet är klart. Vid avslut med radering upphör det när tvåmånadersfristen har gått ut.</p>
+
+    <h2>Vilka data som kan föras över</h2>
+    <p>Studenten exporterar i appen under Inställningar → Exportera ditt material, sedan lärosätet slagit på exporten i adminportalen och valt vilka innehållstyper som får tas med. Ett paket är en zip-fil per student och lärosäte, med en mapp per kurs och en per föreläsning.</p>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th scope="col">Data</th><th scope="col">Format</th><th scope="col">Hur</th></tr></thead>
+      <tbody>
+        <tr><td>Transkript</td><td>Markdown eller PDF</td><td>Studentens export</td></tr>
+        <tr><td>Sammanfattningar med nyckelord (per föreläsning och kurs)</td><td>Markdown eller PDF</td><td>Studentens export</td></tr>
+        <tr><td>Egna anteckningar</td><td>Markdown eller PDF</td><td>Studentens export</td></tr>
+        <tr><td>Flashcards</td><td>Markdown (bilder som egna filer) eller PDF</td><td>Studentens export</td></tr>
+        <tr><td>Bilagor och bildspel</td><td>Originalfilerna, oförändrade</td><td>Studentens export</td></tr>
+        <tr><td>Ljud (bara med tillvalet sparade inspelningar)</td><td>Originalfilen, i det format den spelades in</td><td>Studentens export</td></tr>
+        <tr><td>Kontouppgifter (e-postadress, roll, licensperiod)</td><td>CSV</td><td>Till kontaktpersonen på begäran</td></tr>
+        <!-- SKISS: kontouppgifter som CSV finns inte i adminportalen i dag. Antingen bygger vi en export där, eller så tas raden fram för hand vid ett byte. -->
+      </tbody>
+    </table></div>
+
+    <h3>Vad som inte förs över</h3>
+    <ul>
+      <li><strong>Upphovsrättsskyddat material som tillhör någon annan,</strong> till exempel en föreläsares föreläsning och transkript av den, i den utsträckning dataförordningen tillåter. Studenten kan exportera sitt eget material, men Ripsa lämnar inte ut det samlat till lärosätet eller en ny leverantör utan stöd i lag. Begär lärosätet ändå att få ut det ansvarar lärosätet för att rättigheterna finns.</li>
+      <li><strong>Ripsas egna tillgångar:</strong> programkod, modeller och interna system- och säkerhetsuppgifter som är företagshemligheter.</li>
+      <li><strong>Uppgifter som Ripsa räknar fram internt,</strong> som sökindex. De byggs om ur innehållet och har inget värde utanför Ripsa.</li>
+    </ul>
+
+    <h3>Kända tekniska begränsningar</h3>
+    <ul>
+      <li>Det finns inget API för export. Allt innehåll går via studenternas egna paket.</li>
+      <li>Transkripten exporteras som löpande text, utan tidsstämplar per ord.</li>
+      <!-- SKISS: stämmer det? docs/export.md säger "den sparade texten". Kolla innan publicering. -->
+      <li>Flashcards exporteras som dokument, inte i ett format för ett visst flashcardprogram.</li>
+      <li>Ljud finns bara om lärosätet har tillvalet för sparade inspelningar. Utan det raderas ljudet när transkriptet är klart.</li>
+      <li>En student med licens på flera lärosäten exporterar från ett lärosäte i taget.</li>
+    </ul>
+
+    <h2>Format och standarder</h2>
+    <p>All export sker i öppna format som andra program kan läsa utan Ripsa:</p>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th scope="col">Format</th><th scope="col">Standard</th><th scope="col">Används för</th></tr></thead>
+      <tbody>
+        <tr><td>Markdown</td><td>CommonMark, UTF-8</td><td>Transkript, sammanfattningar, anteckningar, flashcards</td></tr>
+        <tr><td>PDF</td><td>ISO 32000</td><td>Samma innehåll som Markdown</td></tr>
+        <tr><td>ZIP</td><td>PKWARE APPNOTE</td><td>Paketet med alla filer</td></tr>
+        <tr><td>CSV</td><td>RFC 4180, UTF-8</td><td>Kontouppgifter</td></tr>
+        <tr><td>Originalfiler</td><td>Oförändrade</td><td>Bilagor, bildspel, bilder i flashcards, ljud</td></tr>
+      </tbody>
+    </table></div>
+    <p>Paketets mappar följer studentens språk:</p>
+    <ul>
+      <li><code>&lt;Kurs&gt;/sammanfattning</code> och <code>&lt;Kurs&gt;/flashcards</code> för kursen</li>
+      <li><code>&lt;Kurs&gt;/&lt;ÅÅÅÅ-MM-DD&gt; &lt;Föreläsning&gt;/</code> med transkript, sammanfattning, anteckningar, bilagor och ljud</li>
+      <li><code>Utan kurs/</code> för föreläsningar som inte hör till någon kurs</li>
+    </ul>
+    <p>Ändras ett format eller strukturen uppdaterar vi den här sidan innan ändringen går ut.</p>
+
+    <h2>Avgifter</h2>
+    <p>Ripsa tar ingen avgift för byte, överföring eller radering. Från den 12 januari 2027 är sådana avgifter förbjudna enligt artikel 29 i dataförordningen. Avslutar ni avtalet innan en bindande avtalsperiod gått ut gäller det som står om förtida avslut i kundavtalet.</p>
+
+    <h2>Var uppgifterna finns och vem som kan komma åt dem</h2>
+    <p>Ripsa drivs av <strong>Enjoy Solutions AB</strong>, ett svenskt aktiebolag, och lyder under svensk rätt och EU-rätt. Bolaget har inga ägare, dotterbolag eller verksamhet utanför EU.</p>
+    <!-- SKISS: bekräfta meningen om ägare och verksamhet utanför EU. -->
+    <p>All infrastruktur som behandlar lärosätenas uppgifter finns inom EU/EES, hos underbiträden som är etablerade där:</p>
+    <div class="tbl-wrap"><table>
+      <thead><tr><th scope="col">Del</th><th scope="col">Leverantör</th><th scope="col">Plats</th></tr></thead>
+      <tbody>
+        <tr><td>Applikation och databas</td><td>Hetzner Online GmbH (Hetzner Finland Oy)</td><td>Helsingfors, Finland</td></tr>
+        <tr><td>Ljudfiler, bilagor och säkerhetskopior</td><td>Scaleway S.A.S.</td><td>Paris, Frankrike</td></tr>
+        <tr><td>Sammanfattningar, sökning och frågor</td><td>Scaleway S.A.S.</td><td>Paris, Frankrike</td></tr>
+        <tr><td>Molntranskribering, när studentens enhet inte räcker</td><td>DataCrunch Oy (Verda)</td><td>Helsingfors, Finland</td></tr>
+        <tr><td>Utgående e-post</td><td>Sendinblue SAS (Brevo)</td><td>Frankrike, Belgien</td></tr>
+        <tr><td>Inkommande e-post till supporten</td><td>Hetzner Online GmbH</td><td>Tyskland</td></tr>
+      </tbody>
+    </table></div>
+    <p>Hela listan över underbiträden finns i personuppgiftsbiträdesavtalet.</p>
+
+    <h3>Skydd mot åtkomst från myndigheter utanför EU</h3>
+    <ul>
+      <li><strong>Kryptering med egen nyckel:</strong> ljudfiler, bilagor och säkerhetskopior krypteras av Ripsa innan de lagras. Lagringsleverantören har aldrig tillgång till nyckeln.</li>
+      <li><strong>Ensam åtkomst till servern:</strong> applikationen och databasen körs på en server som bara Ripsa administrerar. Driftleverantören har enligt avtal ingen åtkomst till innehållet. All trafik skyddas med TLS.</li>
+      <li><strong>Avtal med underbiträdena:</strong> Scaleway har åtagit sig att inte lämna ut uppgifter som lagras inom EU till myndigheter i tredjeland, utom när det följer av ett internationellt avtal eller artikel 49 i GDPR, och att inte lagra förfrågningar eller använda dem för att träna modeller.</li>
+      <li><strong>Hur vi hanterar en begäran:</strong> får Ripsa en begäran från en myndighet utanför EU om att lämna ut eller ge åtkomst till lärosätets uppgifter lämnar vi bara ut det som följer av ett internationellt avtal enligt artikel 32 i dataförordningen. Vi lämnar ut så lite som möjligt och underrättar lärosätet innan, om det inte är förbjudet.</li>
+    </ul>
+
+    <h2>Kontakt</h2>
+    <ul>
+      <li>E-post: <a href="mailto:hello@ripsa.io">hello@ripsa.io</a></li>
+      <li>Telefon: <a href="tel:+46706451855">+46 70 645 18 55</a></li>
+      <li>Post: Enjoy Solutions AB, Brattåskärrsvägen 71, 433 64 Sävedalen</li>
+    </ul>
+
+    <h2>Om sidan</h2>
+    <p>Sidan upprättades den 16 december 2026 av <strong>Enjoy Solutions AB</strong> (org.nr 559213-5007). Vi uppdaterar den när exporten, formaten eller underbiträdena ändras.</p>
+  </section>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer style="border-top:1px solid #EAE3D6;margin-top:56px">
+    <div style="max-width:1120px;margin:0 auto;padding:28px;display:flex;flex-wrap:wrap;gap:16px;align-items:center">
+      <a href="./" style="display:flex;align-items:center;gap:10px">
+        <span style="width:26px;height:26px;border-radius:9px;background:#3F8A66;display:flex;align-items:center;justify-content:center">
+          <svg aria-hidden="true" width="14" height="14" viewBox="0 0 64 64"><g fill="#fff" transform="translate(32 32) scale(1.72) translate(-32 -32)"><circle cx="19.5" cy="24.3" r="3.4"></circle><rect x="26" y="22" width="21" height="4.6" rx="2.3"></rect><rect x="17" y="30" width="19" height="4.6" rx="2.3"></rect><rect x="17" y="38" width="26" height="4.6" rx="2.3"></rect></g></svg>
+        </span>
+        <span style="font-size:13px;font-weight:600">Ripsa</span>
+      </a>
+      <div style="flex:1"></div>
+      <span style="font-size:12.5px;color:#726A5E"><a href="integritet.html" style="color:#347056;font-weight:600">Integritet</a> · <a href="tillganglighet.html" style="color:#347056;font-weight:600">Tillgänglighet</a> · <a href="leverantorsbyte.html" style="color:#347056;font-weight:600">Leverantörsbyte</a> · <a href="mailto:hello@ripsa.io" style="color:#347056;font-weight:600">hello@ripsa.io</a> · Byggd i Sverige</span>
+    </div>
+  </footer>
+
+</div>
+</x-dc>
+</body>
+</html>
